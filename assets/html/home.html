@@ -1,0 +1,63 @@
+<!-- Home page markup. Sections are loaded by name via ui.load_html("home", "<section>"). -->
+
+<!-- @section: hero_text -->
+<div class="hero-text">
+  <span class="eyebrow">Semantic Textual Similarity</span>
+  <h1 class="hero-title">Discover how <span class="hl">close</span> two sentences really are.</h1>
+  <p class="hero-sub">Compare a Transformer built from scratch with pretrained DistilBERT to explore how language models understand meaning.</p>
+</div>
+
+<!-- @section: hero_mock -->
+<div class="mock">
+  <div class="mock-bar"><i></i><i></i><i></i></div>
+  <div class="mock-body">
+    <div class="mock-row"><span class="mock-ico"><i class="ico ico-doc"></i></span><span class="mock-text">A child is riding a bike.</span></div>
+    <div class="mock-row"><span class="mock-ico"><i class="ico ico-doc"></i></span><span class="mock-text">A kid is cycling outdoors.</span></div>
+    <div class="mock-flow" role="img" aria-label="Two sentences flow into the model comparison"></div>
+  </div>
+  <div class="mock-caption">Two models. One comparison.</div>
+</div>
+
+<!-- @section: how_it_works -->
+<div class="section-head">
+  <span class="line line-l"></span><span class="pill">How it works</span><span class="line line-r"></span>
+</div>
+<div class="steps">
+  <div class="step">
+    <span class="step-ico blue"><i class="ico ico-edit"></i></span><span class="step-div"></span>
+    <div><h3><span class="num">01</span> Enter sentences</h3><p>Provide two sentences to compare their meaning.</p></div>
+  </div>
+  <span class="step-arrow"><i class="ico ico-arrow"></i></span>
+  <div class="step">
+    <span class="step-ico lav"><i class="ico ico-layers"></i></span><span class="step-div"></span>
+    <div><h3><span class="num">02</span> Analyze with both models</h3><p>Get similarity predictions from the Scratch Transformer and DistilBERT.</p></div>
+  </div>
+  <span class="step-arrow"><i class="ico ico-arrow"></i></span>
+  <div class="step">
+    <span class="step-ico blue"><i class="ico ico-chart"></i></span><span class="step-div"></span>
+    <div><h3><span class="num">03</span> Explore similarity</h3><p>Compare the results and understand how the models perform.</p></div>
+  </div>
+</div>
+
+<!-- @section: models_head -->
+<div class="models-head"><span class="line line-l"></span><h2>Meet the Models</h2><span class="line line-r"></span></div>
+
+<!-- @section: model_scratch -->
+<div class="model-body">
+  <span class="model-ico blue"><i class="ico ico-layers"></i></span>
+  <div class="model-text">
+    <h3>Scratch Transformer</h3>
+    <span class="tag blue">Built from the ground up</span>
+    <p>A custom Transformer model implemented and trained from scratch for the STS task.</p>
+  </div>
+</div>
+
+<!-- @section: model_distilbert -->
+<div class="model-body">
+  <span class="model-ico lav"><i class="ico ico-chip"></i></span>
+  <div class="model-text">
+    <h3>Pretrained DistilBERT</h3>
+    <span class="tag lav">Fine-tuned language understanding</span>
+    <p>A pretrained DistilBERT model from Hugging Face, fine-tuned on the STS dataset.</p>
+  </div>
+</div>

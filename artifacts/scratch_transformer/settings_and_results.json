@@ -1,0 +1,33 @@
+{
+  "seed": 42,
+  "max_len": 40,
+  "min_freq": 2,
+  "batch_size": 64,
+  "epochs_requested": 12,
+  "patience": 3,
+  "learning_rate": 0.001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 1.0,
+  "d_model": 64,
+  "num_heads": 4,
+  "d_ff": 128,
+  "num_layers": 2,
+  "encoder_style": "pre_norm",
+  "pooling": "learned_attention_pooling",
+  "pair_features": "[u, v, abs(u-v), u*v]",
+  "training_time_sec": 113.37148108500014,
+  "parameter_count": 670338,
+  "validation": {
+    "Split": "Validation",
+    "Pearson": 0.4499618709087372,
+    "Spearman": 0.44086633686464005,
+    "Avg Latency (sec/item)": 0.0007986271380001805
+  },
+  "test": {
+    "Split": "Test",
+    "Pearson": 0.41441449522972107,
+    "Spearman": 0.4038407465265579,
+    "Avg Latency (sec/item)": 0.0007886837280641953
+  }
+}

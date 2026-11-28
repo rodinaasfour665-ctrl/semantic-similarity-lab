@@ -1,0 +1,34 @@
+{
+  "model_id": "distilbert-base-uncased",
+  "architecture": "cross_encoder_cls_regression_sigmoid",
+  "score_range": [
+    0,
+    1
+  ],
+  "task": "STS regression",
+  "max_length": 128,
+  "batch_size": 8,
+  "epochs_requested": 4,
+  "epochs_completed": 4,
+  "best_epoch": 2,
+  "best_val_mse": 0.022909152721365292,
+  "patience": 2,
+  "learning_rate": 2e-05,
+  "seed": 42,
+  "training_time_sec": 7833.900004537,
+  "validation": {
+    "Split": "Validation",
+    "MSE": 0.022909152652886206,
+    "Pearson": 0.8689296811573693,
+    "Spearman": 0.8669426988725786,
+    "Avg Latency (sec/item)": 0.06509482098267351
+  },
+  "test": {
+    "Split": "Test",
+    "MSE": 0.02970160954723966,
+    "Pearson": 0.8274651116230866,
+    "Spearman": 0.8183405317122334,
+    "Avg Latency (sec/item)": 0.060016435007972366
+  },
+  "parameter_count": 66363649
+}

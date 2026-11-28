@@ -1,0 +1,176 @@
+/* Shared design system — loaded once from app.py. Page-specific rules live in <page>.css */
+:root {
+  /* Palette */
+  --bg: #FAFBFF;
+  --card: #FFFFFF;
+  --blue-light: #DCEEFF;
+  --blue: #62A9E8;
+  --lavender: #B9B4EE;
+  --text: #283348;
+  /* Shades of the palette, for text/borders that need more contrast */
+  --blue-deep: #2F7FD0;
+  --lavender-deep: #6F63D4;
+  --lavender-light: #EFECFC;
+  --text-muted: rgba(40, 51, 72, 0.68);
+  --border: rgba(40, 51, 72, 0.09);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 4px 24px rgba(98, 169, 232, 0.12);
+
+  --font: "Nunito Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Page gutters: content is capped at 1400px and centered */
+  --content-max: 1400px;
+  --gutter: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - var(--content-max)) / 2));
+}
+
+/* ---------- Base ---------- */
+.stApp {
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(185, 180, 238, 0.22), transparent 70%),
+    radial-gradient(800px 500px at 0% 20%, rgba(220, 238, 255, 0.55), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+h1, h2, h3, h4, p, label, li { color: var(--text); font-family: var(--font); }
+
+/* Full-bleed layout: each page section sets its own gutters */
+[data-testid="stHeader"] { display: none; }
+[data-testid="stMainBlockContainer"] {
+  max-width: none !important;
+  padding: 0 0 4rem !important;
+}
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { gap: 0 !important; }
+/* Plain Streamlit elements (e.g. placeholder titles) keep the page gutters */
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] {
+  padding-inline: var(--gutter);
+}
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none; }
+
+/* ---------- Reusable building blocks ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.5rem;
+}
+
+/* ---------- Top navigation (rendered by ui.render_nav) ---------- */
+.st-key-topnav {
+  --nav-ink: #10152b;
+  --nav-purple: #59359a;
+  --nav-font: Arial, "Segoe UI", sans-serif;
+  position: sticky; top: 0; z-index: 100;
+  flex-direction: row !important; flex-wrap: wrap; align-items: center;
+  gap: 0.75rem 1rem !important;
+  padding: 15px var(--gutter);
+  background: rgba(250, 251, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.st-key-topnav > * { width: auto !important; flex: 0 0 auto; }
+.st-key-topnav [data-testid="stVerticalBlock"] { gap: 0 !important; }
+.st-key-topnav [data-testid="stElementContainer"] { width: auto !important; }
+
+.brand { display: flex; align-items: center; gap: 14px; margin-right: 0; }
+.brand-logo { width: 44px; height: 44px; flex: none; background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2048%2048'%20fill='none'%3E%3Cdefs%3E%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%239A8DEB'/%3E%3Cstop%20offset='1'%20stop-color='%2362A9E8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d='M24%205l17%208.5-17%208.5-17-8.5z'%20fill='url%28%23g%29'/%3E%3Cpath%20d='M24%2010.5l9.5%204.8-9.5%204.8-9.5-4.8z'%20fill='%23fff'%20fill-opacity='.35'/%3E%3Cg%20stroke='url%28%23g%29'%20stroke-width='3.6'%20stroke-linejoin='round'%20stroke-linecap='round'%3E%3Cpath%20d='M7%2022.5l17%208.5%2017-8.5'/%3E%3Cpath%20d='M7%2031.5l17%208.5%2017-8.5'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; }
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 34px;
+  letter-spacing: -0.025em; line-height: 1; color: var(--nav-ink); white-space: nowrap;
+}
+.brand-divider { width: 1px; height: 27px; background: #b7c1d1; margin: 0 12px; }
+.brand-tag { font-family: var(--nav-font); font-size: 14px; color: #283348; white-space: nowrap; }
+
+/* Three groups: brand | links | CTA, spread across the bar */
+.st-key-topnav { justify-content: space-between; }
+.st-key-navlinks { flex-direction: row !important; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem !important; }
+.st-key-navlinks > * { width: auto !important; flex: 0 0 auto; }
+
+.st-key-topnav a[data-testid="stPageLink-NavLink"] {
+  --nav-link-color: var(--nav-ink);
+  min-height: 40px;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--nav-link-color) !important;
+  text-decoration: none !important;
+  gap: 10px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.st-key-topnav a[data-testid="stPageLink-NavLink"] p {
+  font-family: var(--nav-font); font-size: 17px; line-height: 24px; font-weight: 600;
+  color: var(--nav-link-color) !important; margin: 0;
+  white-space: nowrap;
+}
+/* Streamlit's markdown wrapper can set its own theme color. Do not inherit it. */
+.st-key-topnav a[data-testid="stPageLink-NavLink"] [data-testid="stMarkdownContainer"] {
+  color: var(--nav-link-color) !important; opacity: 1;
+}
+.st-key-topnav a[data-testid="stPageLink-NavLink"] [data-testid="stIconMaterial"] {
+  color: var(--nav-link-color) !important; font-size: 24px;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+/* Outline icons match the reference independently of the loaded Material font. */
+.st-key-navitem-evaluation [data-testid="stIconMaterial"],
+.st-key-navitem-evaluation-active [data-testid="stIconMaterial"],
+.st-key-navcta [data-testid="stIconMaterial"] {
+  display: inline-block; width: 24px; height: 24px; font-size: 0 !important;
+  background: currentColor;
+  -webkit-mask: var(--nav-icon) center / contain no-repeat;
+  mask: var(--nav-icon) center / contain no-repeat;
+}
+.st-key-navitem-evaluation, .st-key-navitem-evaluation-active {
+  --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M4 14h3v7H4zM10 9h3v12h-3zM16 3h3v18h-3z'/%3E%3C/svg%3E");
+}
+.st-key-navcta {
+  --nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M7 4l13 8-13 8z'/%3E%3C/svg%3E");
+}
+.st-key-topnav a[data-testid="stPageLink-NavLink"]:hover { background: var(--blue-light) !important; }
+.st-key-topnav a[data-testid="stPageLink-NavLink"]:focus-visible { outline: 2px solid var(--nav-purple); outline-offset: 3px; }
+
+/* Active page */
+[class*="st-key-navitem-"][class*="-active"] a[data-testid="stPageLink-NavLink"] {
+  --nav-link-color: #fff;
+  background: linear-gradient(180deg, #5bb1ed, #238edb) !important;
+  color: #fff !important;
+  padding-inline: 26px !important;
+  box-shadow: none;
+}
+[class*="st-key-navitem-"][class*="-active"] a [data-testid="stIconMaterial"] { color: #fff !important; }
+
+/* Call-to-action: outlined lavender button */
+.st-key-navcta a[data-testid="stPageLink-NavLink"] {
+  --nav-link-color: var(--nav-purple);
+  border: 1px solid #7957bb !important;
+  color: var(--nav-link-color) !important;
+  padding: 7px 20px !important;
+  border-radius: 12px !important;
+}
+.st-key-navcta a[data-testid="stPageLink-NavLink"] p { font-size: 16px; }
+.st-key-navcta a[data-testid="stPageLink-NavLink"]:hover { background: var(--lavender-light) !important; }
+
+@media (max-width: 1440px) { .brand-divider, .brand-tag { display: none; } }
+@media (max-width: 1100px) {
+  .st-key-navlinks { gap: 0.5rem 0.25rem !important; }
+  .st-key-topnav a[data-testid="stPageLink-NavLink"] { padding-inline: 12px !important; }
+}
+@media (max-width: 1200px) {
+  .st-key-topnav { justify-content: space-between; }
+  .st-key-topnav > :has(> .st-key-navlinks) { order: 3; flex: 1 1 100%; min-width: 0; }
+  .st-key-navlinks { justify-content: center; }
+}
+@media (max-width: 860px) { .brand-name { font-size: 1.6rem; } }
+@media (max-width: 480px) {
+  .st-key-topnav { padding: 12px 16px; gap: 12px 8px !important; }
+  .brand { gap: 6px; }
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-name { font-size: 23px; }
+  .st-key-topnav a[data-testid="stPageLink-NavLink"] { padding-inline: 10px !important; gap: 6px; }
+  .st-key-topnav a[data-testid="stPageLink-NavLink"] p { font-size: 14px; }
+  .st-key-navcta a[data-testid="stPageLink-NavLink"] p { font-size: 12px; }
+}

@@ -1,0 +1,51 @@
+<!-- @section: page_heading -->
+<div class="pg-page-heading">
+  <span class="pg-heading-icon"><i class="pg-icon pg-flask" aria-hidden="true"></i></span>
+  <div><h1>AI Playground</h1><p>Compare the semantic similarity of two sentences using both Transformer models.</p></div>
+</div>
+
+<!-- @section: input_heading -->
+<div class="pg-panel-heading"><span class="pg-number">01</span><div><h2>Your sentences</h2><p>Enter two sentences and compare their semantic similarity.</p></div></div>
+
+<!-- @section: results_heading -->
+<div class="pg-panel-heading"><span class="pg-number lavender">02</span><div><h2>Model predictions</h2><p>Similarity results from the two Transformer models.</p></div></div>
+
+<!-- @section: examples_heading -->
+<div class="pg-example-heading"><span class="pg-sparkle" aria-hidden="true">✦</span><h3>Try an Example:</h3></div>
+
+<!-- @section: ready -->
+<div class="pg-ready" role="status">
+  <div class="pg-ready-mark"><span class="pg-rays" aria-hidden="true">╲ │ ╱</span><span class="pg-ready-icon"><i class="pg-icon pg-layers" aria-hidden="true"></i></span></div>
+  <h3>Ready to analyze —</h3><p>Your results will appear here after you click Analyze Similarity.</p>
+</div>
+
+<!-- @section: prediction_card -->
+<article class="pg-model-card {{model}}" data-score="{{exact_score}}" data-latency-ms="{{exact_latency}}">
+  <div class="pg-model-heading"><span class="pg-model-icon"><i class="pg-icon pg-{{icon}}" aria-hidden="true"></i></span><div><h3>{{title}}</h3><span class="pg-model-tag">{{badge}}</span></div></div>
+  <div class="pg-model-metrics">
+    <div class="pg-gauge" style="--score: {{percent}}%" role="img" aria-label="{{title}} similarity score: {{score}} out of 1"><div><strong>{{score}}</strong><span>Similarity<br>Score</span></div></div>
+    <div class="pg-latency"><i class="pg-icon pg-bolt" aria-hidden="true"></i><span>Inference<br>Latency</span><strong>{{latency}} ms</strong></div>
+  </div>
+  <p class="pg-model-description">{{description}}</p>
+</article>
+
+<!-- @section: agreement -->
+<div class="pg-agreement">
+  <div class="pg-agreement-heading"><span class="pg-agreement-icon"><i class="pg-icon pg-handshake" aria-hidden="true"></i></span><div><h3>Model agreement</h3><p>How close are the two model predictions?</p></div></div>
+  <div class="pg-agreement-bars">
+    <div><span>Scratch Transformer</span><span class="pg-bar"><i style="width: {{scratch_percent}}%"></i></span><strong>{{scratch}}</strong></div>
+    <div><span>DistilBERT</span><span class="pg-bar lavender"><i style="width: {{distilbert_percent}}%"></i></span><strong>{{distilbert}}</strong></div>
+  </div>
+  <div class="pg-difference" data-gap="{{exact_gap}}" title="Absolute difference between the two model scores; a smaller difference means closer agreement."><span>Difference</span><strong>{{gap}}</strong></div>
+</div>
+
+<!-- @section: history_heading -->
+<div class="pg-panel-heading pg-history-title"><span class="pg-number">03</span><div><h2>Recent comparisons</h2><p>Your latest sentence pairs and model results (session only).</p></div></div>
+
+<!-- @section: history_empty -->
+<div class="pg-history-empty"><i class="pg-icon pg-document" aria-hidden="true"></i><strong>No comparisons yet</strong></div>
+
+<!-- @section: history_table -->
+<div class="pg-table-scroll" role="region" aria-label="Recent comparisons" tabindex="0">
+  <table class="pg-history-table"><thead><tr><th scope="col">#</th><th scope="col">Sentence 1</th><th scope="col">Sentence 2</th><th scope="col">Scratch Score</th><th scope="col">DistilBERT Score</th><th scope="col">Gap</th></tr></thead><tbody>{{rows}}</tbody></table>
+</div>
