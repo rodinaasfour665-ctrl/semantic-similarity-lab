@@ -6,6 +6,16 @@ Semantic Similarity Lab is an interactive NLP application and model benchmarking
 
 Given two English sentences, both models predict a continuous similarity score between 0 and 1. The application combines live inference with saved evaluation results, architecture explanations and training curves to make the comparison accessible and reproducible at the inference level.
 
+
+## Live Demo
+
+[![Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://semantic-similarity-lab-rod.streamlit.app/)
+
+Explore the interactive Semantic Similarity Lab, compare both Transformer models in real time, and visualize their evaluation results.
+
+**[Launch the Application](https://semantic-similarity-lab-rod.streamlit.app/)**
+
+
 ## Features
 
 | Page | What you can explore |
